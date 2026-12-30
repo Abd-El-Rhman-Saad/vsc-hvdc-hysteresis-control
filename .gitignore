@@ -1,0 +1,50 @@
+# MATLAB / Simulink temporary and build artifacts
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.mexa64
+*.mexw64
+*.mexmaci64
+
+# Simulink generated code and cache
+slprj/
+codegen/
+*.slxc
+*.slxp
+
+# MATLAB build directories
+build/
+work/
+log/
+
+# MATLAB data files (backups)
+*.mat.bak
+
+# Simulink Data Inspector
+*.mldatx
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python (if any analysis scripts)
+__pycache__/
+*.pyc
+*.pyo
+
+# OS artifacts
+Thumbs.db
+.DS_Store
+desktop.ini
+qa/
+*:Zone.Identifier
