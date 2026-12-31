@@ -35,7 +35,7 @@ All parameters below are extracted directly from the Simulink model (`Simulation
 | Simulated Reactive Power Range | $Q$ | **0 to +405 MVAR** | Simulated at $Q \ge 0$; $Q < 0$ is Design Intent |
 | Control Strategy | — | Hysteresis Current Control | Stationary *abc* frame |
 | Hysteresis Band Width | $\pm\Delta i$ | **±50 A** | Relay A / B / C (`On=50`, `Off=-50`) |
-| Coupling Branch ($R$-$L$) | $R, L$ | **0.5 Ω, 15.915 mH** | `BranchType = RL`; `L = 5/(2*pi*50)` ($X_L = 5\ \Omega$) |
+| Coupling Branch ($R$–$L$) | $R, L$ | **0.5 Ω, 15.915 mH** | `BranchType = RL`; `L = 5/(2*pi*50)` ($X_L = 5\ \Omega$) |
 | DC Voltage Source | $V_{\text{dc}}$ | **200 kV** | Ideal single DC source (`Amplitude = 200000`) |
 | Universal Bridge (3-arm) | $R_{\text{on}}, R_s, C_s$ | **1 mΩ, 100 kΩ, ∞** | `Lon = 0` |
 | Overall Simulink Solver | — | `VariableStepAuto` | `StopTime = 0.1 s`, `RelTol = 1e-3` |
@@ -83,11 +83,11 @@ $$S = \frac{3}{2} V_m I_m \implies I_m = \frac{2}{3} \frac{S}{V_m} = \frac{2}{3}
 
 The phase displacement angle uses `atan2(Q, P)` (supports all four quadrants mathematically as Design Intent; simulated at $Q \ge 0$ only):
 
-$$\phi = \operatorname{atan2}(Q,\, P)$$
+$$\phi = \mathrm{atan2}(Q,\  P)$$
 
 Instantaneous three-phase reference currents:
 
-$$I_a^*(t) = I_m \sin(\omega t - \phi), \quad I_b^*(t) = I_m \sin\!\left(\omega t - \frac{2\pi}{3} - \phi\right), \quad I_c^*(t) = I_m \sin\!\left(\omega t + \frac{2\pi}{3} - \phi\right)$$
+$$I_a^{\ast}(t) = I_m \sin(\omega t - \phi), \quad I_b^{\ast}(t) = I_m \sin\!\left(\omega t - \frac{2\pi}{3} - \phi\right), \quad I_c^{\ast}(t) = I_m \sin\!\left(\omega t + \frac{2\pi}{3} - \phi\right)$$
 
 ### 2. Instantaneous Power Relations
 
@@ -157,7 +157,7 @@ Phase currents lag voltages by 45° (2.5 ms at 50 Hz) under the model sign conve
 
 ### Case 3: Reactive-Only Operating Point (P = 0, +405 MVAR)
 
-Zero active power reference with currents lagging voltages by 90° (5.0 ms quarter-cycle phase shift at 50 Hz) to inject reactive power. *(Note: Required converter voltage is ~105 kV vs. $V_{\text{dc}}/2 = 100\text{ kV}$ (`Calculated`), close to the modulation limit.)* Full report figures are stored in `Docs/LaTeX_Source/images/`.
+Zero active power reference with currents lagging voltages by 90° (5.0 ms quarter-cycle phase shift at 50 Hz) to inject reactive power. *(Note: Required converter voltage is ~105 kV vs. V_dc/2 = 100 kV (`Calculated`), close to the modulation limit.)* Full report figures are stored in `Docs/LaTeX_Source/images/`.
 
 ![Case 3 P and Q](images/Grid_active_and_reactive_powers_3.png)
 
