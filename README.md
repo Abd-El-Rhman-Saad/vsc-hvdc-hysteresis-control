@@ -35,7 +35,7 @@ All parameters below are extracted directly from the Simulink model (`Simulation
 | Simulated Reactive Power Range | $Q$ | **0 to +405 MVAR** | Simulated at $Q \ge 0$; $Q < 0$ is Design Intent |
 | Control Strategy | — | Hysteresis Current Control | Stationary *abc* frame |
 | Hysteresis Band Width | $\pm\Delta i$ | **±50 A** | Relay A / B / C (`On=50`, `Off=-50`) |
-| Coupling Branch ($R$–$L$) | $R, L$ | **0.5 Ω, 15.915 mH** | `BranchType = RL`; `L = 5/(2*pi*50)` ($X_L = 5\ \Omega$) |
+| Coupling Branch ($R\text{–}L$) | $R, L$ | **0.5 Ω, 15.915 mH** | `BranchType = RL`; `L = 5/(2*pi*50)` ($X_L = 5\ \Omega$) |
 | DC Voltage Source | $V_{\text{dc}}$ | **200 kV** | Ideal single DC source (`Amplitude = 200000`) |
 | Universal Bridge (3-arm) | $R_{\text{on}}, R_s, C_s$ | **1 mΩ, 100 kΩ, ∞** | `Lon = 0` |
 | Overall Simulink Solver | — | `VariableStepAuto` | `StopTime = 0.1 s`, `RelTol = 1e-3` |
